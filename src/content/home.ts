@@ -53,13 +53,14 @@ export const aiWorkflow = {
     "Refactoring",
     "Documentation",
   ],
-  // Verified completed work only. The senior audit was a read-only Command Code
-  // audit; exact audit-model identity is not asserted without session evidence.
+  // Verified completed work only. Documented model roles: GLM-5.3 handled
+  // planning and the read-only senior audit; DeepSeek V4.1 Flash was the
+  // implementation model. Both acted as collaborators under human review.
   pipeline: [
     "Specification",
-    "Kimi K3 implementation",
-    "Read-only Command Code senior audit",
-    "Targeted remediation",
+    "Implementation — DeepSeek V4.1 Flash",
+    "Read-only senior audit — GLM-5.3",
+    "Targeted remediation (human-led)",
     "Validation",
   ],
 } as const;
