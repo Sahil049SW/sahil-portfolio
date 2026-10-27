@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { hero } from "@/content/home";
-import { ControlPlaneVisual } from "@/components/ControlPlaneVisual";
+import { HeroAutomationVisual } from "@/components/HeroAutomationVisual";
 
 /**
  * Hero — eyebrow → positioning statement → CTAs → proof line →
- * control-plane product visual (page architecture).
+ * cinematic 3D abstract automation visual (page architecture).
  */
 export function Hero() {
   return (
-    <section className="bg-grid border-b border-border">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center">
+    <section className="bg-grid border-b border-border overflow-hidden">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:gap-16 px-5 py-16 sm:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">
             {hero.eyebrow}
@@ -38,11 +38,8 @@ export function Hero() {
             {hero.proofLine}
           </p>
         </div>
-        <div aria-hidden={false}>
-          <ControlPlaneVisual />
-          <p className="mt-3 text-center font-mono text-[11px] text-fg-muted">
-            Deterministic personal prototype — no live model or tool integration.
-          </p>
+        <div className="relative flex items-center justify-center lg:justify-end" aria-hidden="true">
+          <HeroAutomationVisual />
         </div>
       </div>
     </section>

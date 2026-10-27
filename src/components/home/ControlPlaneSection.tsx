@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { Diagram } from "@/components/diagrams";
+import { ControlPlaneVisual } from "@/components/ControlPlaneVisual";
 import { getProject } from "@/content/projects";
 import { flagship } from "@/content/home";
 
@@ -38,12 +39,34 @@ export function ControlPlaneSection() {
             {flagship.cta.label}
           </Link>
         </Reveal>
-        <Reveal>
+        <Reveal className="min-w-0">
           <div className="border border-border bg-surface p-4 sm:p-6">
             <Diagram name="control-plane" />
           </div>
         </Reveal>
       </div>
+
+      <Reveal className="mt-12">
+        <div className="border-t border-border pt-8">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="font-display text-lg font-semibold sm:text-xl">
+                Interactive control-plane prototype
+              </h3>
+              <p className="mt-1 text-xs text-fg-muted sm:text-sm">
+                Deterministic lifecycle walkthrough — verify operations, approve or reject at checkpoints, and inspect the immutable audit log.
+              </p>
+            </div>
+            <span className="border border-border px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-fg-muted">
+              Interactive prototype
+            </span>
+          </div>
+          <ControlPlaneVisual />
+          <p className="mt-3 text-center font-mono text-[11px] text-fg-muted">
+            Deterministic personal prototype — no live model or tool integration.
+          </p>
+        </div>
+      </Reveal>
     </Section>
   );
 }
