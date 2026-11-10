@@ -35,6 +35,14 @@ export default defineConfig({
     trace: "off",
   },
 
+  /* Serve the existing static export (no application code changes). */
+  webServer: {
+    command: "python3 -m http.server 3000 --directory out",
+    url: baseURL,
+    reuseExistingServer: true,
+    timeout: 120_000,
+  },
+
   projects: [
     {
       name: "desktop-chromium",
