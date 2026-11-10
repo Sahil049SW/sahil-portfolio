@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 // handlers, which are dynamic by default in Next.js 15+.
 export const dynamic = "force-static";
 
-export const alt = "Sahil Swain — Senior Backend Engineer + AI Automation Builder";
+export const alt = "Sahil Swain — Java Backend Engineer · Applied AI Builder";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -34,17 +34,17 @@ export default function OpenGraphImage() {
             }}
           />
           <span style={{ color: "#99a0a8", fontSize: 24, letterSpacing: 4 }}>
-            AI · AUTOMATION · BACKEND ENGINEERING
+            JAVA · SPRING BOOT · BACKEND ENGINEERING
           </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <span style={{ color: "#ecedee", fontSize: 64, fontWeight: 600, lineHeight: 1.1 }}>
-            I build reliable software systems for real-world workflows.
+            Backend engineering for agencies and product teams.
           </span>
           <span style={{ color: "#e5a13c", fontSize: 28 }}>Sahil Swain</span>
         </div>
         <span style={{ color: "#99a0a8", fontSize: 22 }}>
-          Lead Engineer experience · Enterprise systems · AI-native engineering
+          Lead Engineer experience · Enterprise systems · 4+ years of backend engineering
         </span>
       </div>
     ),

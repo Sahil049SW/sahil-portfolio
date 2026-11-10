@@ -15,7 +15,7 @@ export function ExperienceSection() {
   return (
     <Section
       id="experience"
-      eyebrow="Professional experience"
+      eyebrow="Founder & professional experience"
       title={professionalVerification.headline}
     >
       <div className="grid gap-10 lg:grid-cols-2">

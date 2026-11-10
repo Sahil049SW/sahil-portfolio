@@ -6,7 +6,7 @@ import { externalLink } from "@/lib/link-state";
 
 export const site = {
   name: "Sahil Swain",
-  positioning: "Senior Backend Engineer + AI Automation Builder",
+  positioning: "Java Backend Engineer · Applied AI Builder",
   email: "swainsahil079@gmail.com", // Source: résumé (public site configuration)
   linkedin: externalLink("https://www.linkedin.com/in/sahil-swain-687a73285/"),
   github: externalLink("https://github.com/Sahil049SW/sahil-portfolio"),

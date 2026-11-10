@@ -158,7 +158,7 @@ export function CaseStudyLayout({
             href="/#contact"
             className="mt-5 inline-block bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
           >
-            Start a project
+            Discuss a backend project
           </Link>
         </div>
       </div>

@@ -18,7 +18,7 @@ const display = Space_Grotesk({
 });
 
 const description =
-  "Senior backend engineer with 4+ years of experience across Java, Spring Boot, Microservices, AWS and Kafka, now building AI-powered automation and agentic systems.";
+  "Sahil Swain is a Java and Spring Boot backend engineer with 4+ years of experience, helping agencies and product teams build APIs, integrations, and reliable backend systems.";
 
 const origin = siteOrigin();
 
@@ -41,7 +41,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
-  jobTitle: "Senior Backend Engineer",
+  jobTitle: "Java Backend Engineer",
   email: `mailto:${site.email}`,
   knowsAbout: [
     "Java",

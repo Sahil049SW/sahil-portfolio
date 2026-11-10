@@ -9,7 +9,7 @@ import { Wordmark } from "@/components/Wordmark";
 
 const navLinks = [
   { label: "Work", href: "/#work" },
-  { label: "Control Plane", href: "/#control-plane" },
+  { label: "Services", href: "/#services" },
   { label: "Automation", href: "/#automation" },
   { label: "Case Study", href: "/#case-study" },
   { label: "Experience", href: "/#experience" },
@@ -69,7 +69,7 @@ export function SiteHeader() {
             href="/#contact"
             className="bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
           >
-            Start a project
+            Discuss a project
           </Link>
         </nav>
 
@@ -127,7 +127,7 @@ export function SiteHeader() {
               onClick={() => setOpen(false)}
               className="mt-4 bg-accent px-4 py-3 text-center text-sm font-medium text-accent-fg"
             >
-              Start a project
+              Discuss a project
             </Link>
           </nav>
         </div>
