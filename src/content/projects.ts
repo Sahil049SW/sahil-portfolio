@@ -4,7 +4,7 @@
 // Rule: every factual claim here traces to an approved doc. Nothing invented.
 
 import registry from "@content/project_registry.json";
-import { placeholderLink } from "@/lib/link-state";
+import { externalLink, placeholderLink } from "@/lib/link-state";
 import type { Project } from "@/lib/types";
 
 type RegistryEntry = (typeof registry.projects)[number];
@@ -22,6 +22,79 @@ function fromRegistry(slug: string): RegistryEntry {
 }
 
 export const projects: Project[] = [
+  {
+    ...fromRegistry("ai-webhook-triage"),
+    summary:
+      "An open-source FastAPI service that accepts webhooks in milliseconds, deduplicates retried deliveries, verifies GitHub signatures, triages each event with an LLM (with a rule-based fallback), and recovers in-flight work after a crash.",
+    techStack: [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "httpx",
+      "Docker",
+      "GitHub Actions",
+      "Gemini (OpenAI-compatible API)",
+    ],
+    showcase: [
+      "202 Accepted in milliseconds; triage runs in a background worker",
+      "Idempotent intake: a retried delivery is stored once and triaged once",
+      "GitHub HMAC-SHA256 signature verification; forged requests get 401",
+      "LLM triage with a deterministic rule-based fallback",
+      "SIGKILL mid-triage: the event is requeued and finished on restart",
+      "Audit trail of every event and its attempts",
+      "64 automated tests and CI on every push",
+    ],
+    caseStudy: {
+      problem:
+        "Webhook providers retry, servers restart halfway through a job, and LLM APIs time out. A naive handler processes retried events twice, loses work on a crash, or makes the sender wait on a slow model.",
+      context: [
+        "Personal open-source engineering project (MIT license), built in December 2026.",
+        "A recorded 2-minute demo triggers each failure mode on purpose: duplicate delivery, forged signature, and a hard kill mid-triage.",
+        "Checked against real GitHub deliveries through a tunnel: a redelivery reused the original delivery ID and was stored once.",
+      ],
+      built: [
+        "POST /webhook for a shared-secret JSON envelope, and POST /webhook/github for GitHub's native format with X-Hub-Signature-256 verification over the raw request body.",
+        "SQLite as a durable queue: a unique idempotency key, a received → processing → processed | failed status flow, and up to 3 attempts per event.",
+        "A background worker that asks any OpenAI-compatible chat API (Gemini in the demo) for category, priority, summary and next action, and falls back to keyword rules on timeout, error or unusable output.",
+        "Startup recovery that requeues events left in processing after a crash, plus graceful shutdown that lets an in-flight call finish.",
+        "A Docker image (non-root, with a health check) and GitHub Actions CI that runs the tests, builds the image and smoke-tests /health.",
+      ],
+      architecture: {
+        description: [
+          "Intake answers 202 immediately and the worker does the slow part, so a slow LLM never makes the sender time out. Each result records which path produced it: llm, fallback or mock.",
+          "Duplicates are rejected by the database itself, so a retried delivery never causes a second LLM call or a second alert.",
+        ],
+        diagram: "webhook-triage",
+      },
+      decisions: [
+        "Treat the LLM as an unreliable dependency: a timeout plus a deterministic fallback, so an outage lowers triage quality instead of taking the service down.",
+        "Use the provider's delivery ID as the idempotency key, and check that assumption against the real provider rather than the docs alone.",
+        "SQLite instead of Redis or Kafka for a single instance: durable with no extra infrastructure. Where that stops working is documented in the README.",
+      ],
+      validation: [
+        "64 automated tests (pytest), run in GitHub Actions CI on every push.",
+        "Manual checks recorded in the README: SIGKILL mid-triage (the event was requeued and finished with attempts: 2), and real GitHub ping, push, redelivery and forged-signature requests.",
+      ],
+      notClaimed: [
+        "Not a client deployment. No client relationship, users or business outcomes are claimed.",
+        "Alerts are at-least-once, not exactly-once.",
+        "Single-instance design; not load-tested at scale.",
+      ],
+      links: [
+        {
+          label: "GitHub repository",
+          target: externalLink("https://github.com/Sahil049SW/ai-webhook-triage"),
+          kind: "repo",
+        },
+        {
+          label: "2-minute demo (YouTube)",
+          target: externalLink("https://youtu.be/9Ybl2W1Zg9w"),
+          kind: "demo",
+        },
+      ],
+    },
+  },
   {
     ...fromRegistry("ai-agent-control-plane"),
     summary:

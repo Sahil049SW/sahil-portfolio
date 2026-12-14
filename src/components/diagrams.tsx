@@ -162,11 +162,41 @@ function SpreadsheetDiagram() {
   );
 }
 
+function WebhookTriageDiagram() {
+  return (
+    <svg viewBox="0 0 640 240" className="h-auto w-full font-mono" role="img"
+      aria-label="Architecture: a provider posts a webhook; intake verifies it, stores it once and answers 202; a worker claims queued events from SQLite and triages them with an LLM, falling back to rules on failure, then records the result">
+      <Defs />
+      <Box x={10} y={95} w={95} h={50} title="Provider" sub="GitHub · any source" />
+      <Box x={140} y={95} w={110} h={50} title="Intake" sub="verify · dedupe" accent />
+      <Box x={285} y={95} w={115} h={50} title="SQLite queue" sub="status · attempts" />
+      <Box x={435} y={95} w={85} h={50} title="Worker" sub="background" />
+      <Box x={545} y={25} w={85} h={44} title="LLM" sub="OpenAI-compatible" />
+      <Box x={545} y={170} w={85} h={44} title="Rules" sub="fallback" />
+
+      <Arrow x1={105} y1={110} x2={140} y2={110} label="POST" />
+      <Arrow x1={140} y1={132} x2={105} y2={132} label="202" />
+      <Arrow x1={250} y1={110} x2={285} y2={110} label="once" />
+      <Arrow x1={400} y1={110} x2={435} y2={110} label="claim" />
+      <Arrow x1={435} y1={132} x2={400} y2={132} label="result" />
+      <Arrow x1={520} y1={100} x2={545} y2={55} label="triage" />
+      <Arrow x1={520} y1={140} x2={545} y2={185} label="on failure" />
+      <text x={285} y={168} fontSize="8.5" fill={mutedFill} fontFamily="inherit">
+        on restart: requeue unfinished
+      </text>
+      <text x={10} y={232} fontSize="9" fill={mutedFill} fontFamily="inherit">
+        Accept fast, store once, triage in the background, recover after a crash.
+      </text>
+    </svg>
+  );
+}
+
 const diagramLabels: Record<DiagramKey, string> = {
   "control-plane": "AI Agent Control Plane architecture diagram",
   "review-workflow": "Customer follow-up workflow diagram",
   "iss-data-lake": "Generalized CitiBank engineering pattern diagram",
   spreadsheet: "Spreadsheet normalization workflow diagram",
+  "webhook-triage": "AI webhook triage architecture diagram",
 };
 
 export function Diagram({ name }: { name: DiagramKey }) {
@@ -183,6 +213,9 @@ export function Diagram({ name }: { name: DiagramKey }) {
       break;
     case "spreadsheet":
       diagram = <SpreadsheetDiagram />;
+      break;
+    case "webhook-triage":
+      diagram = <WebhookTriageDiagram />;
       break;
   }
 

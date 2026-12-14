@@ -26,6 +26,16 @@ describe("content registry integrity", () => {
     }
   });
 
+  it("links ai-webhook-triage to its public repository and demo video", () => {
+    const project = projects.find((p) => p.slug === "ai-webhook-triage");
+    expect(project?.featured).toBe(true);
+    const hrefs = project?.caseStudy.links.map((l) => (l.target.kind === "external" ? l.target.href : null));
+    expect(hrefs).toEqual([
+      "https://github.com/Sahil049SW/ai-webhook-triage",
+      "https://youtu.be/9Ybl2W1Zg9w",
+    ]);
+  });
+
   it("requires prototypes to explicitly disclaim client relationships", () => {
     for (const p of projects) {
       if (!p.truthLabel.toLowerCase().startsWith("prototype")) continue;

@@ -8,7 +8,8 @@ export type DiagramKey =
   | "control-plane"
   | "review-workflow"
   | "iss-data-lake"
-  | "spreadsheet";
+  | "spreadsheet"
+  | "webhook-triage";
 
 export interface ProjectLink {
   label: string;

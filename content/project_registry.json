@@ -1,6 +1,14 @@
 {
   "projects": [
     {
+      "slug": "ai-webhook-triage",
+      "title": "AI Webhook Triage",
+      "type": "Open-source engineering project",
+      "status": "Public repository \u00b7 CI passing",
+      "featured": true,
+      "truthLabel": "Open source"
+    },
+    {
       "slug": "ai-agent-control-plane",
       "title": "AI Agent Control Plane",
       "type": "Personal engineering project",
@@ -14,7 +22,7 @@
       "type": "Business automation demo",
       "status": "Prototype",
       "featured": true,
-      "truthLabel": "Prototype — no client relationship claimed"
+      "truthLabel": "Prototype \u2014 no client relationship claimed"
     },
     {
       "slug": "enterprise-backend-engineering",
