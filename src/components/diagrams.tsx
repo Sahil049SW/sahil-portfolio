@@ -191,12 +191,77 @@ function WebhookTriageDiagram() {
   );
 }
 
+function LedgerGuardDiagram() {
+  return (
+    <svg viewBox="0 0 640 250" className="h-auto w-full font-mono" role="img"
+      aria-label="LedgerGuard architecture. Loop 1, real time: a Stripe webhook is verified and deduplicated, then the subscription is re-read from Stripe under a per-customer lock and projected into local entitlements. Loop 2, reconciliation: a Stripe snapshot is diffed against local entitlements into a repair queue; restores for confirmed payers are applied automatically, while revocations are held for human approval and re-checked against Stripe before they are applied.">
+      <Defs />
+      <text x={4} y={22} fontSize="9" fill={mutedFill} fontFamily="inherit" letterSpacing="1.5">
+        LOOP 1 · REAL TIME · THE WEBHOOK IS A HINT
+      </text>
+      <Box x={4} y={34} w={128} h={48} title="Stripe webhook" sub="a hint, never the truth" />
+      <Box x={172} y={34} w={128} h={48} title="Verify + dedup" sub="HMAC-SHA256 · inbox" />
+      <Box x={340} y={34} w={128} h={48} title="Re-read Stripe API" sub="per-customer lock" accent />
+      <Box x={508} y={34} w={128} h={48} title="Local entitlements" sub="plan · status · MRR" />
+      <Arrow x1={132} y1={58} x2={172} y2={58} />
+      <Arrow x1={300} y1={58} x2={340} y2={58} />
+      <Arrow x1={468} y1={58} x2={508} y2={58} />
+
+      <text x={4} y={118} fontSize="9" fill={mutedFill} fontFamily="inherit" letterSpacing="1.5">
+        LOOP 2 · RECONCILIATION · CATCHES WHAT LOOP 1 NEVER SAW
+      </text>
+      <Box x={4} y={150} w={128} h={48} title="Reconcile" sub="Stripe snapshot vs local" />
+      <Box x={172} y={150} w={128} h={48} title="Repair queue" sub="drift priced in MRR" accent />
+      <Box x={340} y={128} w={128} h={44} title="Restore payers" sub="locked_out_payer · auto" />
+      <Box x={340} y={184} w={128} h={44} title="Revocations held" sub="pending_approval" />
+      <Box x={508} y={184} w={128} h={44} title="Approve + re-check" sub="applied or aborted_stale" />
+      <Arrow x1={132} y1={174} x2={172} y2={174} />
+      <Arrow x1={300} y1={166} x2={340} y2={150} />
+      <Arrow x1={300} y1={182} x2={340} y2={206} />
+      <Arrow x1={468} y1={206} x2={508} y2={206} />
+      <text x={4} y={244} fontSize="9" fill={mutedFill} fontFamily="inherit">
+        Revocations never auto-apply. Fail fast, never guess.
+      </text>
+    </svg>
+  );
+}
+
+function AirlockDiagram() {
+  return (
+    <svg viewBox="0 0 640 270" className="h-auto w-full font-mono" role="img"
+      aria-label="Airlock architecture. An agent proposes a tool call. Ten ordered gates are all evaluated and collect reason codes. Any deny code denies the call; otherwise any approval code holds it for a human, whose decision binds the arguments by hash and re-runs every gate; otherwise the call is dispatched, with a ledger row committed before the tool runs. The run ledger, approval queue and saga undo log persist in SQLite.">
+      <Defs />
+      <Box x={4} y={97} w={110} h={50} title="Agent proposes" sub="ToolCall(run, step)" />
+      <Box x={150} y={82} w={150} h={80} title="Gates G0–G9" sub="ordered, all evaluated" accent />
+      <Box x={340} y={24} w={130} h={44} title="DENIED" sub="any deny code" />
+      <Box x={340} y={100} w={130} h={44} title="HOLD FOR HUMAN" sub="any approval code" />
+      <Box x={340} y={176} w={130} h={44} title="DISPATCH" sub="ledger first, then tool" />
+      <Box x={508} y={100} w={128} h={44} title="Human decision" sub="args_hash · gates re-run" />
+      <Box x={508} y={176} w={128} h={44} title="Tools" sub="sql · refund · tickets" />
+      <Arrow x1={114} y1={122} x2={150} y2={122} />
+      <Arrow x1={300} y1={110} x2={340} y2={46} />
+      <Arrow x1={300} y1={122} x2={340} y2={122} />
+      <Arrow x1={300} y1={134} x2={340} y2={198} />
+      <Arrow x1={470} y1={122} x2={508} y2={122} />
+      <Arrow x1={470} y1={198} x2={508} y2={198} />
+      <text x={4} y={242} fontSize="9" fill={mutedFill} fontFamily="inherit">
+        G0 args · G1 run · G2 tool · G3 freeze · G4 sql · G5 calls · G6 cap · G7 limit/budget · G8 dup · G9 taint
+      </text>
+      <text x={4} y={258} fontSize="9" fill={mutedFill} fontFamily="inherit">
+        Run ledger, approval queue and saga undo log persist in SQLite.
+      </text>
+    </svg>
+  );
+}
+
 const diagramLabels: Record<DiagramKey, string> = {
   "control-plane": "AI Agent Control Plane architecture diagram",
   "review-workflow": "Customer follow-up workflow diagram",
   "iss-data-lake": "Generalized CitiBank engineering pattern diagram",
   spreadsheet: "Spreadsheet normalization workflow diagram",
   "webhook-triage": "AI webhook triage architecture diagram",
+  ledgerguard: "LedgerGuard reconciliation architecture diagram",
+  airlock: "Airlock execution gateway architecture diagram",
 };
 
 export function Diagram({ name }: { name: DiagramKey }) {
@@ -216,6 +281,12 @@ export function Diagram({ name }: { name: DiagramKey }) {
       break;
     case "webhook-triage":
       diagram = <WebhookTriageDiagram />;
+      break;
+    case "ledgerguard":
+      diagram = <LedgerGuardDiagram />;
+      break;
+    case "airlock":
+      diagram = <AirlockDiagram />;
       break;
   }
 
