@@ -9,7 +9,9 @@ export type DiagramKey =
   | "review-workflow"
   | "iss-data-lake"
   | "spreadsheet"
-  | "webhook-triage";
+  | "webhook-triage"
+  | "ledgerguard"
+  | "airlock";
 
 export interface ProjectLink {
   label: string;

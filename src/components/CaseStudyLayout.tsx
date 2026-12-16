@@ -60,9 +60,11 @@ function RelatedCaseStudies({ currentSlug }: { currentSlug: string }) {
 export function CaseStudyLayout({
   project,
   demo,
+  demoTitle = "Interactive demo — runs directly on this page",
 }: {
   project: Project;
   demo?: React.ReactNode;
+  demoTitle?: string;
 }) {
   const cs = project.caseStudy;
   return (
@@ -121,7 +123,7 @@ export function CaseStudyLayout({
         </Block>
 
         {demo && (
-          <Block title="Interactive demo — runs directly on this page">
+          <Block title={demoTitle}>
             <div className="max-w-none">{demo}</div>
           </Block>
         )}
