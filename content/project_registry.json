@@ -31,6 +31,22 @@
       "status": "Prototype",
       "featured": true,
       "truthLabel": "Prototype"
+    },
+    {
+      "slug": "ledgerguard",
+      "title": "LedgerGuard",
+      "type": "Personal engineering project",
+      "status": "Working implementation",
+      "featured": true,
+      "truthLabel": "Personal project"
+    },
+    {
+      "slug": "airlock",
+      "title": "Airlock",
+      "type": "Personal engineering project",
+      "status": "Working implementation",
+      "featured": true,
+      "truthLabel": "Personal project"
     }
   ]
 }

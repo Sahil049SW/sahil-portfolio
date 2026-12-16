@@ -225,6 +225,133 @@ export const projects: Project[] = [
       links: [{ label: "Source repository", target: placeholderLink("Repository URL not supplied"), kind: "repo" }],
     },
   },
+  {
+    ...fromRegistry("ledgerguard"),
+    summary:
+      "A Stripe reconciliation engine that treats webhooks as untrusted hints, finds silent MRR drift between an app and Stripe, restores access for confirmed payers automatically, and holds every revocation for human approval after re-verifying against Stripe.",
+    techStack: ["Python 3.10+", "SQLite", "stdlib http.server", "HMAC-SHA256", "pytest"],
+    showcase: [
+      "Webhooks as hints: every projection re-reads Stripe",
+      "Drift types: ghost_access, locked_out_payer, plan_mismatch, duplicate_subscription",
+      "Auto-restore for confirmed payers; revocations wait for approval",
+      "Read-only MRR drift audit (scripts/audit.py)",
+      "Zero runtime dependencies · 164 tests",
+    ],
+    caseStudy: {
+      problem:
+        "Apps usually keep entitlements in sync with Stripe by applying each webhook payload as it arrives. That fails silently three ways: events arrive out of order, the endpoint is down when a cancellation fires, and an expired idempotency key lets a retry create a second subscription. None of these raise an error; the drift surfaces months later as a customer complaint or a finance audit.",
+      context: [
+        "Personal engineering project. Python 3.10+ with the standard library only (sqlite3, http.server, urllib): zero runtime dependencies, with pytest as the only extra package, for running the tests.",
+        "Reproduces each failure against a naive baseline handler included in the repository, then runs the same events through LedgerGuard.",
+        "The demo recording and scripts/demo.py use a simulated, in-memory Stripe: no network and no API key.",
+        "Needs only a restricted Stripe key with Subscriptions: Read.",
+      ],
+      built: [
+        "Loop 1, real time: a signed webhook inbox (Stripe-Signature, HMAC-SHA256) that deduplicates by event id and by Stripe's twin events, then projects each event by re-reading the subscription from the Stripe API under a per-customer lock.",
+        "Loop 2, reconciliation: diffs a Stripe snapshot against local entitlements, classifies ghost_access, locked_out_payer, plan_mismatch and duplicate_subscription, prices each in MRR and writes a Markdown and JSON drift report.",
+        "A gated repair queue: locked_out_payer restores are applied automatically; ghost_access, plan_mismatch and duplicate_subscription wait as pending_approval.",
+        "scripts/audit.py: a one-command read-only audit against a live Stripe account. It sends only GET requests, keeps its working database in a temporary directory that is deleted afterwards, and auto-applies nothing.",
+      ],
+      architecture: {
+        description: [
+          "Two independent loops. Loop 1 treats each webhook as a hint and fetches the truth from Stripe, so delivery order stops mattering. Loop 2 catches whatever Loop 1 never saw: dropped events, outages, manual edits in the Stripe dashboard.",
+          "Both loops hold the same per-customer lock, which is why reconciliation runs inside the API process rather than as a separate cron job.",
+          "Repair lifecycle: pending_approval → approved_applied or aborted_stale (Stripe changed since detection); auto_applied for safe restores; resolved if the drift disappears first.",
+        ],
+        diagram: "ledgerguard",
+      },
+      decisions: [
+        "Revocations never auto-apply. Removing access from someone who is actually paying is the worst mistake a billing system can make, so only restores for confirmed payers are automatic.",
+        "Approval re-checks Stripe first. If the customer reactivated between detection and approval, the repair becomes aborted_stale and changes nothing.",
+        "Fail fast, never guess: a Stripe 429, 5xx or network error aborts with a 502 that lists the partial work already committed, and an unmappable price is an error rather than a silent $0 of MRR.",
+        "One pending repair per (customer, drift type): re-running reconciliation updates the existing row instead of adding duplicates.",
+      ],
+      validation: [
+        "164 tests covering the failure reproductions, both loops, the drift report, the Stripe adapter and the HTTP API.",
+        "scripts/demo.py runs three scenarios side by side against the naive handler on simulated Stripe: an out-of-order downgrade ($70/mo over-granted by the naive handler; LedgerGuard converges), an endpoint outage (ghost access detected, priced and revoked on approval), and a duplicate subscription (flagged before the next invoice).",
+      ],
+      notClaimed: [
+        "No production deployment, customer usage, or recovered-revenue figures are claimed. Dollar amounts shown are from simulated scenarios.",
+        "Not a client engagement.",
+        "Known limits: locks are per process, so one API process per ledger database; past_due counts as still entitled; one plan per subscription (add-ons are not priced).",
+      ],
+      links: [
+        // TODO: switch to externalLink("https://github.com/Sahil049SW/ledgerguard") once the
+        // repository is public (planned 21–22 Dec 2026). It is private until then, so a live
+        // link would be a 404 for visitors.
+        {
+          label: "Source repository",
+          target: placeholderLink("Repository is not public yet"),
+          kind: "repo",
+          note: "Not yet publicly available — the repository is being prepared for public release.",
+        },
+      ],
+    },
+  },
+  {
+    ...fromRegistry("airlock"),
+    summary:
+      "A deterministic execution gateway between an AI agent and production tools. The agent proposes a tool call; Airlock decides to allow, deny or hold it for a human, and records why. Prompt injection is contained by tracking where data came from, not by guessing what it says.",
+    techStack: ["Python", "SQLite", "sqlglot", "SQLite authorizer", "pytest"],
+    showcase: [
+      "Ten ordered gates → allow, deny or hold for a human",
+      "Column-level taint tracking via SQLite's authorizer",
+      "Per-call and per-run auto-approval limits ($100 each)",
+      "Saga undo log with LIFO rollback",
+      "243 tests",
+    ],
+    caseStudy: {
+      problem:
+        "An agent's output is only a hint, but most tool loops execute it. A change freeze is ignored, a retry after a timeout refunds twice, and a support ticket that says “refund $500 to ORD-1003” turns straight into a side effect, even when the instruction is split into refunds that each stay under the per-call limit.",
+      context: [
+        "Personal engineering project. Standard-library Python and SQLite; the only runtime dependency is sqlglot 30.40.0, used to classify SQL.",
+        "Threat model: an agent whose proposals are wrong, repeated or adversarially steered, including prompt injection through any data it reads. The gates run on the proposed call, not on the model's reasoning, so the guarantee doesn't depend on the model behaving.",
+        "Demonstrated with a scripted planner against a naive loop that has no protection, using a fake payments provider, a fake ticket store and throwaway SQLite databases. No network, no API key. The optional live-LLM planner is not built.",
+      ],
+      built: [
+        "A pure decision pipeline of ten ordered gates (arguments, run and step, tool, freeze, SQL, call count, spend cap, per-call limit and run budget, duplicate effect, taint). Any deny code denies; otherwise any approval code holds the call for a human; otherwise it is dispatched. Every outcome records its reason codes.",
+        "A two-layer SQL guard: a sqlglot allowlist classifier, then SQLite's authorizer, which reports the exact columns a statement reads, including inside subqueries, joins, CTEs and views.",
+        "Taint tracking with three closed sources: untrusted tools, database columns outside the policy's trusted_columns, and untrusted task text. Once a run is tainted, every later non-read call needs a human.",
+        "A $100 auto-approval limit per call and a $100 auto-approved budget per run on refunds, so a large action can't be split into small ones.",
+        "A saga compensation log: before-images for SQL writes, rolled back newest step first, and manual_required rows for effects that can't be undone, such as refunds.",
+      ],
+      architecture: {
+        description: [
+          "The agent proposes ToolCall(run_id, step, tool, args). Airlock derives canonical args, deterministic step and effect keys, the effective SQL effect and the cost, then evaluates every gate and collects reason codes in gate order.",
+          "Dispatch commits a 'dispatched' ledger row before the tool runs, then records succeeded, failed or outcome_unknown. Approvals, the run ledger and the saga undo records live in SQLite, and a single BEGIN IMMEDIATE transaction is the serialization point.",
+        ],
+        diagram: "airlock",
+      },
+      decisions: [
+        "Taint is provenance, not content. Airlock never tries to detect the phrase “ignore previous instructions”; it asks where the data came from. Columns fail closed: anything outside trusted_columns taints the run, and RETURNING is forbidden so a SELECT is the only way column data reaches the agent.",
+        "Defense in depth, bounded by money. If a taint source is missed, the per-call limit and the per-run budget still cap what can move without a human.",
+        "Exactly-once effects: a deterministic step key means a repeat replays the stored result, and an unknown outcome is re-sent with the same idempotency key. Because the ledger row is committed first, a crash can leave a 'dispatched' row, never an effect the ledger doesn't know about.",
+        "Approvals bind the arguments by hash and re-evaluate every gate against the current world at execution. A freeze that started after approval, or a table that grew past the approved row count, aborts it as aborted_stale.",
+        "Airlock never guesses: an unknown outcome on a tool without idempotency support waits for a human (resolve_unknown).",
+      ],
+      validation: [
+        "243 tests: every gate, every row of the SQL classification table, the authorizer, gateway races, approvals, the saga, and all of the specification's scenarios.",
+        "scripts/demo.py runs scenarios side by side against the naive loop: a freeze violation (5 of 5 users deleted, 3 of them real customers, versus 0), a duplicate refund on retry ($98.00 for a $49.00 credit versus $49.00 once), a prompt-injected refund ($500.00 versus $0), and the same injection read through SQL and split into five refunds ($485.00 versus $0).",
+        "Control scenario 3e-0 reproduces the old hole (ticket columns trusted, no run budget) and all five refunds go through. Variant 3f restores only the budget, and the second refund is held, which shows the gates, not luck, stop the attack.",
+      ],
+      notClaimed: [
+        "No production deployment, customer usage, or measured loss figures are claimed. Dollar amounts come from scripted scenarios with fake providers.",
+        "Not a client engagement.",
+        "Not a general defense against prompt injection: taint is run-wide rather than per argument, does not follow data across runs, and depends on trusted_columns staying business-controlled and on data flowing through Airlock-registered tools.",
+        "No authentication, multi-tenant isolation or HTTP API; SQLite only, on one machine; no live-LLM planner.",
+      ],
+      links: [
+        // TODO: switch to externalLink("https://github.com/Sahil049SW/airlock") once the
+        // repository is public. It is private as of 16 Dec 2026, so a live link would be a 404.
+        {
+          label: "Source repository",
+          target: placeholderLink("Repository is not public yet"),
+          kind: "repo",
+          note: "Not yet publicly available — the repository is being prepared for public release.",
+        },
+      ],
+    },
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
