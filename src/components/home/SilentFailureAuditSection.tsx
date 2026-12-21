@@ -58,7 +58,7 @@ export function SilentFailureAuditSection() {
         </Reveal>
 
         <div className="grid gap-5">
-          <Reveal delay={0.15}>
+          <Reveal>
             <div className="h-full border border-border bg-surface p-6">
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
                 {silentFailureAudit.deliverablesLabel}
@@ -74,7 +74,7 @@ export function SilentFailureAuditSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.3}>
+          <Reveal>
             <div className="border border-border bg-surface-2 p-6">
               <p className="text-sm leading-relaxed text-fg">{silentFailureAudit.terms}</p>
               <a
