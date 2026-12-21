@@ -1,3 +1,6 @@
+// Imported content helpers.
+import { externalLink } from "@/lib/link-state";
+
 // Home page copy. Source: approved public content (approved content), verbatim where defined.
 // Professional facts: approved professional facts. Claims: verified claim set.
 
@@ -11,6 +14,44 @@ export const hero = {
     { label: "Start a project", href: "/#contact" },
   ],
   proofLine: "Lead Engineer experience • Enterprise systems • AI-native engineering",
+} as const;
+
+// Fixed-scope Silent Failure Audit offer. Public links are limited to the
+// published pytest-pagewatch package and its repository.
+export const silentFailureAudit = {
+  eyebrow: "Fixed-Scope Audit · 48h Turnaround",
+  title: "Silent Failure Audit — $149 Flat",
+  intro:
+    "For founders and small teams running Python, FastAPI, or Stripe backends shipped fast with Cursor, Claude, or Lovable. I catch the bugs that don't throw 500s.",
+  auditLabel: "What I audit",
+  audits: [
+    {
+      title: "API Pagination Gaps",
+      body:
+        "Sync jobs silently dropping records when cursors go unfollowed, verified with pytest-pagewatch",
+      links: [
+        { label: "PyPI", target: externalLink("https://pypi.org/project/pytest-pagewatch/") },
+        { label: "GitHub", target: externalLink("https://github.com/Sahil049SW/pagewatch") },
+      ],
+    },
+    {
+      title: "Stripe & Webhook Drift",
+      body:
+        "Signature verification, idempotency, retries, and dropped billing events (modeled on LedgerGuard, which caught $367.00/mo in total drift with $297/mo awaiting approval, plus AI Webhook Triage).",
+    },
+    {
+      title: "Silent Failure Paths",
+      body: "Swallowed exceptions, missing timeouts, and partial writes.",
+    },
+  ],
+  deliverablesLabel: "What you get",
+  deliverables: [
+    "5–10 minute Loom walkthrough of what's actually breaking",
+    "Prioritized bug list ranked by revenue/data risk",
+    "Fix PRs for the top 1–2 issues",
+  ],
+  terms: "$149 flat via Wise. No retainer. 2 slots/week.",
+  ctaLabel: "Book a Slot",
 } as const;
 
 export const valuePillars = [
