@@ -9,6 +9,7 @@ import { ControlPlaneSection } from "@/components/home/ControlPlaneSection";
 import { AutomationSection } from "@/components/home/AutomationSection";
 import { EnterpriseSection } from "@/components/home/EnterpriseSection";
 import { AiWorkflowSection } from "@/components/home/AiWorkflowSection";
+import { SilentFailureAuditSection } from "@/components/home/SilentFailureAuditSection";
 import { ExperienceSection } from "@/components/home/ExperienceSection";
 import { TechDepthSection } from "@/components/home/TechDepthSection";
 import { ContactCTA } from "@/components/ContactCTA";
@@ -61,6 +62,8 @@ export default function HomePage() {
           ))}
         </div>
       </Section>
+
+      <SilentFailureAuditSection />
 
       {/* 5. Flagship: AI Agent Control Plane */}
       <ControlPlaneSection />
