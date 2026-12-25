@@ -7,7 +7,8 @@ import { silentFailureAudit } from "@/content/home";
 /**
  * Fixed-scope Silent Failure Audit offer, placed directly below the selected
  * work case studies. Links only to the public pytest-pagewatch package and
- * repository; LedgerGuard and Airlock stay private, referenced by name only.
+ * repository, the Wise payment link, and the existing email contact;
+ * LedgerGuard and Airlock stay private, referenced by name only.
  */
 export function SilentFailureAuditSection() {
   const subject = encodeURIComponent("Silent Failure Audit — $149 flat");
@@ -78,10 +79,18 @@ export function SilentFailureAuditSection() {
             <div className="border border-border bg-surface-2 p-6">
               <p className="text-sm leading-relaxed text-fg">{silentFailureAudit.terms}</p>
               <a
-                href={`mailto:${site.email}?subject=${subject}`}
+                href={silentFailureAudit.ctaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-5 inline-block bg-accent px-8 py-3.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
               >
                 {silentFailureAudit.ctaLabel}
+              </a>
+              <a
+                href={`mailto:${site.email}?subject=${subject}`}
+                className="mt-3 block w-fit text-xs text-fg-muted underline underline-offset-4 transition-colors hover:text-fg"
+              >
+                Email me
               </a>
             </div>
           </Reveal>

@@ -17,12 +17,12 @@ export const hero = {
 } as const;
 
 // Fixed-scope Silent Failure Audit offer. Public links are limited to the
-// published pytest-pagewatch package and its repository.
+// published pytest-pagewatch package, its repository, and the Wise payment link.
 export const silentFailureAudit = {
-  eyebrow: "Fixed-Scope Audit · 48h Turnaround",
+  eyebrow: "Fixed-Scope Audit · 48h Async Turnaround",
   title: "Silent Failure Audit — $149 Flat",
   intro:
-    "For founders and small teams running Python, FastAPI, or Stripe backends shipped fast with Cursor, Claude, or Lovable. I catch the bugs that don't throw 500s.",
+    "For founders and small teams running Python, FastAPI, or Stripe backends shipped fast with Cursor, Claude, or Lovable. Read-only diagnostic — no calls, no production writes.",
   auditLabel: "What I audit",
   audits: [
     {
@@ -46,12 +46,13 @@ export const silentFailureAudit = {
   ],
   deliverablesLabel: "What you get",
   deliverables: [
-    "5–10 minute Loom walkthrough of what's actually breaking",
+    "Written async diagnostic report within 48 hours (no calls required)",
     "Prioritized bug list ranked by revenue/data risk",
-    "Fix PRs for the top 1–2 issues",
+    "Concrete patch recommendations for the top 1–2 issues (read-only, no prod writes)",
   ],
-  terms: "$149 flat via Wise. No retainer. 2 slots/week.",
-  ctaLabel: "Book a Slot",
+  terms: "$149 flat via Wise (USD / Bank Transfer). No retainer. 2 slots/week.",
+  ctaLabel: "Book Your $149 Audit →",
+  ctaUrl: "https://wise.com/pay/r/13sEZQwK3deKoxU",
 } as const;
 
 export const valuePillars = [
