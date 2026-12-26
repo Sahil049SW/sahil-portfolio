@@ -9,6 +9,7 @@ import { Wordmark } from "@/components/Wordmark";
 
 const navLinks = [
   { label: "Work", href: "/#work" },
+  { label: "Audit", href: "/#silent-failure-audit" },
   { label: "Control Plane", href: "/#control-plane" },
   { label: "Automation", href: "/#automation" },
   { label: "Case Study", href: "/#case-study" },
