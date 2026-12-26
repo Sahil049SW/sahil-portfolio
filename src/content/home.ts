@@ -10,6 +10,7 @@ export const hero = {
   supporting:
     "Senior backend engineer with 4+ years of experience across Java, Spring Boot, Microservices, AWS and Kafka, now applying that engineering discipline to AI-powered automation and agentic systems.",
   ctas: [
+    { label: "$149 Silent Failure Audit", href: "/#silent-failure-audit" },
     { label: "Explore the work", href: "/#work" },
     { label: "Start a project", href: "/#contact" },
   ],
@@ -53,6 +54,8 @@ export const silentFailureAudit = {
   terms: "$149 flat via Wise (USD / Bank Transfer). No retainer. 2 slots/week.",
   ctaLabel: "Book Your $149 Audit →",
   ctaUrl: "https://wise.com/pay/r/13sEZQwK3deKoxU",
+  kickoff:
+    "After paying, email your read-only GitHub repo link and Stripe read-only access to swainsahil079@gmail.com to start the 48-hour clock.",
 } as const;
 
 export const valuePillars = [

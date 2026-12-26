@@ -20,19 +20,24 @@ export function Hero() {
           <p className="mt-5 max-w-xl text-base leading-relaxed text-fg-muted sm:text-lg">
             {hero.supporting}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
+          <div className="mt-8 flex flex-col items-start gap-3">
+            <Link
               href={hero.ctas[0].href}
               className="bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
             >
               {hero.ctas[0].label}
-            </a>
-            <Link
-              href={hero.ctas[1].href}
-              className="border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-            >
-              {hero.ctas[1].label}
             </Link>
+            <div className="flex flex-wrap gap-3">
+              {hero.ctas.slice(1).map((cta) => (
+                <Link
+                  key={cta.href}
+                  href={cta.href}
+                  className="border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+                >
+                  {cta.label}
+                </Link>
+              ))}
+            </div>
           </div>
           <p className="mt-8 border-l-2 border-accent pl-4 text-sm text-fg-muted">
             {hero.proofLine}

@@ -86,6 +86,9 @@ export function SilentFailureAuditSection() {
               >
                 {silentFailureAudit.ctaLabel}
               </a>
+              <p className="mt-3 text-sm leading-relaxed text-fg">
+                {silentFailureAudit.kickoff}
+              </p>
               <a
                 href={`mailto:${site.email}?subject=${subject}`}
                 className="mt-3 block w-fit text-xs text-fg-muted underline underline-offset-4 transition-colors hover:text-fg"
