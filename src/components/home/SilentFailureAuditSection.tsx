@@ -8,7 +8,7 @@ import { silentFailureAudit } from "@/content/home";
  * Fixed-scope Silent Failure Audit offer, placed directly below the selected
  * work case studies. Links only to the public pytest-pagewatch package and
  * repository, the Wise payment link, and the existing email contact;
- * LedgerGuard and Airlock stay private, referenced by name only.
+ * LedgerGuard is referenced as the 4-customer simulation in scripts/demo.py.
  */
 export function SilentFailureAuditSection() {
   const subject = encodeURIComponent("Silent Failure Audit — $149 flat");
