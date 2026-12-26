@@ -38,7 +38,7 @@ export const silentFailureAudit = {
     {
       title: "Stripe & Webhook Drift",
       body:
-        "Signature verification, idempotency, retries, and dropped billing events (modeled on LedgerGuard, which caught $367.00/mo in total drift with $297/mo awaiting approval, plus AI Webhook Triage).",
+        "Signature verification, idempotency, retries, and dropped billing events. Modeled on LedgerGuard and AI Webhook Triage. The $367.00/mo figure, with $297/mo awaiting approval, is from a 4-customer simulation in scripts/demo.py, not a real customer catch.",
     },
     {
       title: "Silent Failure Paths",

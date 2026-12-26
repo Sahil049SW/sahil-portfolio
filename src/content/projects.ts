@@ -349,14 +349,10 @@ export const projects: Project[] = [
         "Known limits: locks are per process, so one API process per ledger database; past_due counts as still entitled; one plan per subscription (add-ons are not priced).",
       ],
       links: [
-        // TODO: switch to externalLink("https://github.com/Sahil049SW/ledgerguard") once the
-        // repository is public (planned 21–22 Dec 2026). It is private until then, so a live
-        // link would be a 404 for visitors.
         {
           label: "Source repository",
-          target: placeholderLink("Repository is not public yet"),
+          target: externalLink("https://github.com/Sahil049SW/ledgerguard"),
           kind: "repo",
-          note: "Not yet publicly available — the repository is being prepared for public release.",
         },
       ],
     },
@@ -414,13 +410,10 @@ export const projects: Project[] = [
         "No authentication, multi-tenant isolation or HTTP API; SQLite only, on one machine; no live-LLM planner.",
       ],
       links: [
-        // TODO: switch to externalLink("https://github.com/Sahil049SW/airlock") once the
-        // repository is public. It is private as of 16 Dec 2026, so a live link would be a 404.
         {
           label: "Source repository",
-          target: placeholderLink("Repository is not public yet"),
+          target: externalLink("https://github.com/Sahil049SW/airlock"),
           kind: "repo",
-          note: "Not yet publicly available — the repository is being prepared for public release.",
         },
       ],
     },

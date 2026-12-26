@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import registry from "@content/project_registry.json";
+import { silentFailureAudit } from "@/content/home";
 import { projects } from "@/content/projects";
 
 describe("content registry integrity", () => {
@@ -34,6 +35,28 @@ describe("content registry integrity", () => {
       "https://github.com/Sahil049SW/ai-webhook-triage",
       "https://youtu.be/9Ybl2W1Zg9w",
     ]);
+  });
+
+  it("links ledgerguard and airlock to their public repositories", () => {
+    const ledgerguard = projects.find((p) => p.slug === "ledgerguard");
+    const airlock = projects.find((p) => p.slug === "airlock");
+    const ledgerguardHrefs = ledgerguard?.caseStudy.links.map((l) =>
+      l.target.kind === "external" ? l.target.href : null,
+    );
+    const airlockHrefs = airlock?.caseStudy.links.map((l) =>
+      l.target.kind === "external" ? l.target.href : null,
+    );
+    expect(ledgerguardHrefs).toEqual(["https://github.com/Sahil049SW/ledgerguard"]);
+    expect(airlockHrefs).toEqual(["https://github.com/Sahil049SW/airlock"]);
+  });
+
+  it("frames the $367.00/mo audit figure as a 4-customer simulation", () => {
+    const stripeAudit = silentFailureAudit.audits.find((item) => item.title === "Stripe & Webhook Drift");
+    expect(stripeAudit?.body).toContain("$367.00/mo");
+    expect(stripeAudit?.body).toContain("4-customer simulation");
+    expect(stripeAudit?.body).toContain("scripts/demo.py");
+    expect(stripeAudit?.body.toLowerCase()).toContain("not a real customer catch");
+    expect(stripeAudit?.body.toLowerCase()).not.toContain("caught $367");
   });
 
   it("requires prototypes to explicitly disclaim client relationships", () => {
