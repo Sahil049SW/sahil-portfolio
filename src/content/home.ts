@@ -23,7 +23,12 @@ export const silentFailureAudit = {
   eyebrow: "Fixed-Scope Audit · 48h Async Turnaround",
   title: "Silent Failure Audit — $149 Flat",
   intro:
-    "For founders and small teams running Python, FastAPI, or Stripe backends shipped fast with Cursor, Claude, or Lovable. Read-only diagnostic — no calls, no production writes.",
+    "Built for SaaS CTOs, CFOs, and engineering teams running Stripe-backed backends in production. That includes Python/FastAPI, Java/Spring, Node, and fast-shipped AI-assisted codebases. Read-only diagnostic. No calls, no production writes.",
+  sampleReportLabel: "Example report header",
+  sampleReportHeader:
+    "Example report header: 14 of 1,200 accounts checked | $4,200/mo unbilled since March price change | 2 overcharged accounts flagged first for immediate outreach",
+  sampleReportNote:
+    "Example figures for format only. Not a real customer catch. Overcharged accounts are listed first so outreach can start immediately.",
   auditLabel: "What I audit",
   audits: [
     {
@@ -53,12 +58,18 @@ export const silentFailureAudit = {
     "Written async diagnostic report within 48 hours (no calls required)",
     "Prioritized bug list ranked by revenue/data risk",
     "Concrete patch recommendations for the top 1–2 issues (read-only, no prod writes)",
+    "Verified clean-run report if zero mismatches are found",
   ],
+  cleanRun:
+    "If zero mismatches are found, you still get a verified clean-run report: 0 of Y accounts checked had billing drift, plus webhook signature, idempotency, and pagination checks verified.",
   terms: "$149 flat via Wise (USD / Bank Transfer). No retainer. 2 slots/week.",
   ctaLabel: "Book Your $149 Audit →",
   ctaUrl: "https://wise.com/pay/r/13sEZQwK3deKoxU",
   kickoff:
     "After paying, email your read-only GitHub repo link and Stripe read-only access to swainsahil079@gmail.com to start the 48-hour clock.",
+  securityLabel: "Security and data handling",
+  securityTerms:
+    "I use a read-only restricted Stripe API key only, with zero production writes. I need customer IDs only. No customer PII is required. Immediately after 48h delivery, I delete the local repo copy and send a key revocation reminder.",
 } as const;
 
 export const valuePillars = [

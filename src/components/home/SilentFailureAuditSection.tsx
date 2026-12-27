@@ -20,9 +20,23 @@ export function SilentFailureAuditSection() {
       title={silentFailureAudit.title}
       intro={silentFailureAudit.intro}
     >
+      <Reveal>
+        <div className="mb-5 border border-border bg-surface p-6">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+            {silentFailureAudit.sampleReportLabel}
+          </p>
+          <p className="mt-4 font-mono text-sm leading-relaxed text-fg">
+            {silentFailureAudit.sampleReportHeader}
+          </p>
+          <p className="mt-3 text-xs leading-relaxed text-fg-muted">
+            {silentFailureAudit.sampleReportNote}
+          </p>
+        </div>
+      </Reveal>
+
       <div className="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Reveal>
-          <div className="h-full border border-border bg-surface p-6">
+          <div className="border border-border bg-surface p-6">
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
               {silentFailureAudit.auditLabel}
             </p>
@@ -72,6 +86,9 @@ export function SilentFailureAuditSection() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-5 border-t border-border pt-5 text-sm leading-relaxed text-fg-muted">
+                {silentFailureAudit.cleanRun}
+              </p>
             </div>
           </Reveal>
 
@@ -89,6 +106,14 @@ export function SilentFailureAuditSection() {
               <p className="mt-3 text-sm leading-relaxed text-fg">
                 {silentFailureAudit.kickoff}
               </p>
+              <div className="mt-5 border-t border-border pt-5">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+                  {silentFailureAudit.securityLabel}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-fg-muted">
+                  {silentFailureAudit.securityTerms}
+                </p>
+              </div>
               <a
                 href={`mailto:${site.email}?subject=${subject}`}
                 className="mt-3 block w-fit text-xs text-fg-muted underline underline-offset-4 transition-colors hover:text-fg"

@@ -59,6 +59,73 @@ describe("content registry integrity", () => {
     expect(stripeAudit?.body.toLowerCase()).not.toContain("caught $367");
   });
 
+  it("positions the audit for production Stripe backends, not only fast-shipped Python apps", () => {
+    const intro = silentFailureAudit.intro.toLowerCase();
+    expect(intro).toContain("saas ctos");
+    expect(intro).toContain("cfos");
+    expect(intro).toContain("engineering teams");
+    expect(intro).toContain("stripe-backed backends");
+    expect(intro).toContain("python/fastapi");
+    expect(intro).toContain("java/spring");
+    expect(intro).toContain("node");
+    expect(intro).toContain("ai-assisted");
+    expect(silentFailureAudit.intro).not.toContain(
+      "For founders and small teams running Python, FastAPI, or Stripe backends shipped fast with Cursor, Claude, or Lovable",
+    );
+  });
+
+  it("shows a labeled example report header without presenting it as a real catch", () => {
+    expect(silentFailureAudit.sampleReportLabel.toLowerCase()).toContain("example report header");
+    expect(silentFailureAudit.sampleReportHeader).toContain(
+      "Example report header: 14 of 1,200 accounts checked | $4,200/mo unbilled since March price change | 2 overcharged accounts flagged first for immediate outreach",
+    );
+    expect(silentFailureAudit.sampleReportHeader).toContain("$4,200/mo unbilled since March price change");
+    expect(silentFailureAudit.sampleReportHeader).toContain(
+      "2 overcharged accounts flagged first for immediate outreach",
+    );
+    expect(silentFailureAudit.sampleReportNote.toLowerCase()).toContain("example");
+    expect(silentFailureAudit.sampleReportNote.toLowerCase()).toContain("not a real customer catch");
+  });
+
+  it("explains the verified clean-run report when zero mismatches are found", () => {
+    const cleanRunCopy = `${silentFailureAudit.cleanRun} ${silentFailureAudit.deliverables.join(" ")}`.toLowerCase();
+    expect(cleanRunCopy).toContain("zero mismatches");
+    expect(cleanRunCopy).toContain("verified clean-run report");
+    expect(cleanRunCopy).toContain("0 of y accounts checked had billing drift");
+    expect(cleanRunCopy).toContain("webhook signature");
+    expect(cleanRunCopy).toContain("idempotency");
+    expect(cleanRunCopy).toContain("pagination");
+  });
+
+  it("states security and data-handling terms near checkout", () => {
+    const security = silentFailureAudit.securityTerms.toLowerCase();
+    expect(security).toContain("read-only restricted stripe api key only");
+    expect(security).toContain("zero production writes");
+    expect(security).toContain("customer ids only");
+    expect(security).toContain("no customer pii");
+    expect(security).toContain("local repo copy");
+    expect(security).toContain("delete");
+    expect(security).toContain("key revocation reminder");
+    expect(security).toContain("48h delivery");
+  });
+
+  it("keeps checkout links intact and avoids em-dashes in edited audit copy", () => {
+    expect(silentFailureAudit.ctaUrl).toBe("https://wise.com/pay/r/13sEZQwK3deKoxU");
+    expect(silentFailureAudit.kickoff).toContain("swainsahil079@gmail.com");
+
+    const editedCopy = [
+      silentFailureAudit.intro,
+      silentFailureAudit.sampleReportLabel,
+      silentFailureAudit.sampleReportHeader,
+      silentFailureAudit.sampleReportNote,
+      silentFailureAudit.cleanRun,
+      silentFailureAudit.securityLabel,
+      silentFailureAudit.securityTerms,
+      ...silentFailureAudit.deliverables,
+    ].join("\n");
+    expect(editedCopy).not.toContain("—");
+  });
+
   it("requires prototypes to explicitly disclaim client relationships", () => {
     for (const p of projects) {
       if (!p.truthLabel.toLowerCase().startsWith("prototype")) continue;
