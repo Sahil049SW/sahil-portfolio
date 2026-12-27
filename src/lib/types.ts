@@ -8,7 +8,7 @@ export type DiagramKey =
   | "control-plane"
   | "review-workflow"
   | "iss-data-lake"
-  | "spreadsheet"
+  | "stripe-webhook-lint"
   | "webhook-triage"
   | "ledgerguard"
   | "airlock";

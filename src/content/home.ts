@@ -38,7 +38,10 @@ export const silentFailureAudit = {
     {
       title: "Stripe & Webhook Drift",
       body:
-        "Signature verification, idempotency, retries, and dropped billing events. Modeled on LedgerGuard and AI Webhook Triage. The $367.00/mo figure, with $297/mo awaiting approval, is from a 4-customer simulation in scripts/demo.py, not a real customer catch.",
+        "Signature verification, idempotency, retries, and dropped billing events. Modeled on Stripe Webhook Lint, LedgerGuard, and AI Webhook Triage. The $367.00/mo figure, with $297/mo awaiting approval, is from a 4-customer simulation in scripts/demo.py, not a real customer catch.",
+      links: [
+        { label: "Stripe Webhook Lint", target: externalLink("https://stripe-webhook-lint.sahilswain112.workers.dev") },
+      ],
     },
     {
       title: "Silent Failure Paths",

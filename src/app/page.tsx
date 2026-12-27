@@ -42,7 +42,7 @@ export default function HomePage() {
         id="work"
         eyebrow="Featured work"
         title="Proof over promises"
-        intro="Five pieces of evidence: an open-source webhook service with a recorded demo, a flagship personal system, two labeled automation prototypes, and a documented professional case study."
+        intro="Selected work across open-source and live tools, personal engineering systems, a labeled automation prototype, and a documented professional case study."
       >
         <Reveal>
           <ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">

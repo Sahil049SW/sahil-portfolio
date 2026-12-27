@@ -139,24 +139,21 @@ function IssDataLakeDiagram() {
   );
 }
 
-function SpreadsheetDiagram() {
-  const steps = ["Messy input", "Validate", "Normalize", "Anomaly report", "Clean output"];
-  const w = 106;
-  const gap = 16;
+function StripeWebhookLintDiagram() {
   return (
-    <svg viewBox={`0 0 ${steps.length * (w + gap) + 10} 120`} className="h-auto w-full font-mono" role="img"
-      aria-label="Deterministic pipeline: messy input, validate, normalize, duplicate and anomaly report, clean output">
+    <svg viewBox="0 0 640 180" className="h-auto w-full font-mono" role="img"
+      aria-label="Stripe Webhook Lint architecture: JS/TS or Python handler source is checked in the browser by deterministic rules for seven failure modes, producing findings with exact line numbers and a Markdown report; there is no backend, LLM or network request.">
       <Defs />
-      {steps.map((step, i) => (
-        <g key={step}>
-          <Box x={5 + i * (w + gap)} y={38} w={w} h={44} title={step} accent={i === 3} />
-          {i < steps.length - 1 && (
-            <Arrow x1={5 + i * (w + gap) + w} y1={60} x2={5 + (i + 1) * (w + gap)} y2={60} />
-          )}
-        </g>
-      ))}
-      <text x={5} y={105} fontSize="9" fill={mutedFill} fontFamily="inherit">
-        Deterministic rules — same input, same output. Anomalies reported, never discarded.
+      <Box x={4} y={62} w={128} h={50} title="Handler source" sub="JS / TS / Python" />
+      <Box x={172} y={50} w={160} h={74} title="Browser-side rules" sub="7 deterministic checks" accent />
+      <Box x={372} y={35} w={128} h={44} title="Findings" sub="exact line numbers" />
+      <Box x={372} y={107} w={128} h={44} title="Markdown report" sub="copy / export" />
+      <Box x={540} y={62} w={96} h={50} title="Static site" sub="no network" />
+      <Arrow x1={132} y1={87} x2={172} y2={87} />
+      <Arrow x1={332} y1={74} x2={372} y2={58} />
+      <Arrow x1={332} y1={100} x2={372} y2={128} />
+      <text x={4} y={155} fontSize="9" fill={mutedFill} fontFamily="inherit">
+        Zero backend · zero LLM calls · zero runtime dependencies · zero network requests.
       </text>
     </svg>
   );
@@ -258,7 +255,7 @@ const diagramLabels: Record<DiagramKey, string> = {
   "control-plane": "AI Agent Control Plane architecture diagram",
   "review-workflow": "Customer follow-up workflow diagram",
   "iss-data-lake": "Generalized CitiBank engineering pattern diagram",
-  spreadsheet: "Spreadsheet normalization workflow diagram",
+  "stripe-webhook-lint": "Stripe Webhook Lint static auditor architecture diagram",
   "webhook-triage": "AI webhook triage architecture diagram",
   ledgerguard: "LedgerGuard reconciliation architecture diagram",
   airlock: "Airlock execution gateway architecture diagram",
@@ -276,8 +273,8 @@ export function Diagram({ name }: { name: DiagramKey }) {
     case "iss-data-lake":
       diagram = <IssDataLakeDiagram />;
       break;
-    case "spreadsheet":
-      diagram = <SpreadsheetDiagram />;
+    case "stripe-webhook-lint":
+      diagram = <StripeWebhookLintDiagram />;
       break;
     case "webhook-triage":
       diagram = <WebhookTriageDiagram />;

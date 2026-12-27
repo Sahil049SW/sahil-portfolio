@@ -33,12 +33,12 @@
       "truthLabel": "Professional experience"
     },
     {
-      "slug": "spreadsheet-workflow-automation",
-      "title": "Spreadsheet / Data Workflow Automation",
-      "type": "Automation demo",
-      "status": "Prototype",
+      "slug": "stripe-webhook-lint",
+      "title": "Stripe Webhook Lint",
+      "type": "Personal engineering project",
+      "status": "Live tool · 35 tests passing",
       "featured": true,
-      "truthLabel": "Prototype"
+      "truthLabel": "Personal project"
     },
     {
       "slug": "ledgerguard",

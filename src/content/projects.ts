@@ -258,44 +258,63 @@ export const projects: Project[] = [
     },
   },
   {
-    ...fromRegistry("spreadsheet-workflow-automation"),
+    ...fromRegistry("stripe-webhook-lint"),
     summary:
-      "Messy spreadsheet → deterministic validation and normalization → duplicate/anomaly report → clean output → optional lightweight reminder/dashboard.",
+      "A 100% browser-side deterministic static auditor for JS/TS and Python Stripe webhook handlers. It catches seven silent revenue-leaking failure modes with exact line numbers and Markdown report export.",
+    techStack: ["JavaScript / TypeScript", "Python", "Vitest", "Cloudflare Workers Static Assets"],
     showcase: [
-      "Deterministic validation rules",
-      "Normalization of inconsistent formats",
-      "Duplicate and anomaly reporting",
-      "Clean, inspectable output",
+      "7 silent revenue-leaking failure modes",
+      "Exact line numbers and Markdown report export",
+      "100% browser-side · zero network requests",
+      "Zero backend · zero LLM calls · zero runtime dependencies",
+      "35 unit tests (Vitest)",
+      "Deployed on Cloudflare Workers Static Assets",
     ],
     caseStudy: {
       problem:
-        "Operational data lives in spreadsheets that accumulate inconsistent formats, duplicates, and silent errors — and nobody trusts the numbers enough to act on them.",
+        "Stripe webhook handlers fail silently. A missing signature verification, skipped idempotency check or swallowed error can leak revenue for months without throwing a 500, and manual review can miss the same failure mode at different line numbers across JS/TS and Python codebases.",
       context: [
-        "Prototype / automation demo. Synthetic data only.",
-        "Deliberately not positioned as a SaaS — no validated demand is claimed.",
+        "Personal engineering project. The auditor is a 100% browser-side static analysis tool; handler source stays in the browser.",
+        "Supports JavaScript, TypeScript and Python Stripe webhook handlers.",
+        "Deployed on Cloudflare Workers Static Assets.",
       ],
       built: [
-        "Deterministic validation and normalization passes over messy tabular data.",
-        "A duplicate/anomaly report that shows exactly what was wrong and what changed.",
-        "Clean output suitable for downstream use, with an optional lightweight reminder/dashboard concept.",
+        "A deterministic static auditor that checks JS/TS and Python handlers for seven silent revenue-leaking failure modes: missing signature verification, hardcoded secrets, missing idempotency, missing lifecycle events, silent error swallowing, missing order guard, and email-based entitlement lookup.",
+        "Findings with exact line numbers and a Markdown report export.",
+        "A zero-backend implementation: no LLM calls, no runtime dependencies and no network requests.",
       ],
       architecture: {
         description: [
-          "A pipeline of pure, deterministic transformations: parse → validate → normalize → report → emit clean rows. Same input always produces the same output.",
+          "Handler source is checked entirely in the browser by deterministic static rules, producing findings with exact line numbers and an exportable Markdown report.",
+          "No backend, LLM provider or external API sits in the path; the app is deployed as static assets on Cloudflare Workers.",
         ],
-        diagram: "spreadsheet",
+        diagram: "stripe-webhook-lint",
       },
       decisions: [
-        "Deterministic rules over heuristics — every change is explainable.",
-        "Anomalies are reported, never silently discarded.",
+        "Use deterministic static rules rather than an LLM so results are reproducible and handler source never leaves the browser.",
+        "Report exact line numbers and export Markdown so findings can be pasted into code review or an audit handoff.",
+        "Keep the app zero-backend and zero-runtime-dependency so it runs as static assets with no network requests.",
       ],
       validation: [
-        "Normalization and duplicate-detection logic covered by unit tests against fixed synthetic fixtures.",
+        "35 unit tests (Vitest).",
+        "Deployed on Cloudflare Workers Static Assets.",
       ],
       notClaimed: [
-        "Not a product, not a client deployment, no users or outcomes claimed.",
+        "Not a client deployment. No customer usage or recovered-revenue figures are claimed.",
+        "A static auditor only: it does not execute handlers, call Stripe, or prove the absence of runtime bugs.",
       ],
-      links: [{ label: "Source repository", target: placeholderLink("Repository URL not supplied"), kind: "repo" }],
+      links: [
+        {
+          label: "Live tool",
+          target: externalLink("https://stripe-webhook-lint.sahilswain112.workers.dev"),
+          kind: "demo",
+        },
+        {
+          label: "Source repository",
+          target: externalLink("https://github.com/Sahil049SW/stripe-webhook-lint"),
+          kind: "repo",
+        },
+      ],
     },
   },
   {

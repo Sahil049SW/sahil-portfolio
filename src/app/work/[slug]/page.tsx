@@ -4,7 +4,6 @@ import { CaseStudyLayout } from "@/components/CaseStudyLayout";
 import { ControlPlaneVisual } from "@/components/ControlPlaneVisual";
 import { DemoVideo } from "@/components/DemoVideo";
 import { ReviewWorkflowDemo } from "@/components/ReviewWorkflowDemo";
-import { SpreadsheetDemo } from "@/components/SpreadsheetDemo";
 import { projects, getProject } from "@/content/projects";
 import { canonicalUrl } from "@/config/site";
 
@@ -38,8 +37,6 @@ function projectDemo(slug: string): React.ReactNode {
       return <ControlPlaneVisual />;
     case "customer-follow-up-workflow":
       return <ReviewWorkflowDemo />;
-    case "spreadsheet-workflow-automation":
-      return <SpreadsheetDemo />;
     case "ledgerguard":
       return (
         <DemoVideo
