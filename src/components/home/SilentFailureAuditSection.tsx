@@ -5,13 +5,14 @@ import { site } from "@/config/site";
 import { silentFailureAudit } from "@/content/home";
 
 /**
- * Fixed-scope Silent Failure Audit offer, placed directly below the selected
- * work case studies. Links only to the public pytest-pagewatch package and
- * repository, the Wise payment link, and the existing email contact;
+ * Fixed-scope Billing Bug Hunt and Fix offer, placed directly below the
+ * selected work case studies. Links only to the public pytest-pagewatch package
+ * and repository and the existing email contact;
  * LedgerGuard is referenced as the 4-customer simulation in scripts/demo.py.
  */
 export function SilentFailureAuditSection() {
-  const subject = encodeURIComponent("Silent Failure Audit — $149 flat");
+  const subject = encodeURIComponent("Billing Bug Fix — $249");
+  const mailtoHref = `mailto:${site.email}?subject=${subject}`;
 
   return (
     <Section
@@ -20,20 +21,6 @@ export function SilentFailureAuditSection() {
       title={silentFailureAudit.title}
       intro={silentFailureAudit.intro}
     >
-      <Reveal>
-        <div className="mb-5 border border-border bg-surface p-6">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
-            {silentFailureAudit.sampleReportLabel}
-          </p>
-          <p className="mt-4 font-mono text-sm leading-relaxed text-fg">
-            {silentFailureAudit.sampleReportHeader}
-          </p>
-          <p className="mt-3 text-xs leading-relaxed text-fg-muted">
-            {silentFailureAudit.sampleReportNote}
-          </p>
-        </div>
-      </Reveal>
-
       <div className="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Reveal>
           <div className="border border-border bg-surface p-6">
@@ -86,9 +73,6 @@ export function SilentFailureAuditSection() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 border-t border-border pt-5 text-sm leading-relaxed text-fg-muted">
-                {silentFailureAudit.cleanRun}
-              </p>
             </div>
           </Reveal>
 
@@ -96,15 +80,16 @@ export function SilentFailureAuditSection() {
             <div className="border border-border bg-surface-2 p-6">
               <p className="text-sm leading-relaxed text-fg">{silentFailureAudit.terms}</p>
               <a
-                href={silentFailureAudit.ctaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={mailtoHref}
                 className="mt-5 inline-block bg-accent px-8 py-3.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
               >
                 {silentFailureAudit.ctaLabel}
               </a>
               <p className="mt-3 text-sm leading-relaxed text-fg">
                 {silentFailureAudit.kickoff}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-fg-muted">
+                {silentFailureAudit.fallback}
               </p>
               <div className="mt-5 border-t border-border pt-5">
                 <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
@@ -115,7 +100,7 @@ export function SilentFailureAuditSection() {
                 </p>
               </div>
               <a
-                href={`mailto:${site.email}?subject=${subject}`}
+                href={mailtoHref}
                 className="mt-3 block w-fit text-xs text-fg-muted underline underline-offset-4 transition-colors hover:text-fg"
               >
                 Email me
