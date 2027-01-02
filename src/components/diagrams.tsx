@@ -289,7 +289,7 @@ export function Diagram({ name }: { name: DiagramKey }) {
 
   return (
     <div
-      className="overflow-x-auto"
+      className="max-w-full min-w-0 overflow-x-auto"
       role="region"
       aria-label={`${diagramLabels[name]}; scroll horizontally to inspect it at a readable size`}
       tabIndex={0}

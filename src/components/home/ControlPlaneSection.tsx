@@ -38,7 +38,7 @@ export function ControlPlaneSection() {
             {flagship.cta.label}
           </Link>
         </Reveal>
-        <Reveal>
+        <Reveal className="min-w-0">
           <div className="border border-border bg-surface p-4 sm:p-6">
             <Diagram name="control-plane" />
           </div>
